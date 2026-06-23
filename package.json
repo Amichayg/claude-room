@@ -1,0 +1,22 @@
+{
+  "name": "claude-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A web app with a live terminal running Claude Code, and a Three.js room where a little 3D Claude walks between furniture as Claude Code works.",
+  "type": "commonjs",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "postinstall": "node scripts/fix-node-pty.js",
+    "fix-pty": "node scripts/fix-node-pty.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "node-pty": "^1.0.0",
+    "ws": "^8.18.0"
+  }
+}

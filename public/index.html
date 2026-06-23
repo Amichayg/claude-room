@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Room</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10.0/lib/addon-fit.js"></script>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">◳</span>
+      <span>Claude&nbsp;Room</span>
+    </div>
+    <div id="activity-badge" class="badge" data-stage="spawn">
+      <span class="dot"></span>
+      <span id="activity-text">booting…</span>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="room">
+      <canvas id="scene"></canvas>
+      <div id="legend">
+        <div class="legend-row"><span class="chip computer"></span>computer — researching / coding</div>
+        <div class="legend-row"><span class="chip couch"></span>couch — thinking</div>
+        <div class="legend-row"><span class="chip printer"></span>printer — making a PDF</div>
+        <div class="legend-row"><span class="chip coffee"></span>coffee — waiting / between turns</div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div id="guide">
+        <h2>Drive the room with prompts</h2>
+        <p class="muted">The 3D Claude moves on his own — Claude Code's hooks report what he's doing. Try these and watch him walk:</p>
+        <ul class="prompts">
+          <li data-prompt="Search the web for the latest on WebGPU and summarize what changed.">
+            <strong>“Search the web for…”</strong><span>→ walks to the <em>computer</em></span>
+          </li>
+          <li data-prompt="Think step by step about how you'd architect this app before writing any code.">
+            <strong>“Think step by step about…”</strong><span>→ sits on the <em>couch</em></span>
+          </li>
+          <li data-prompt="Write a short report and export it as report.pdf using pandoc.">
+            <strong>“Export it as a PDF”</strong><span>→ heads to the <em>printer</em></span>
+          </li>
+          <li data-prompt="List the files in this folder and read the package.json.">
+            <strong>“Read / edit / run code”</strong><span>→ back to the <em>computer</em></span>
+          </li>
+        </ul>
+        <p class="hint">Click a prompt to drop it into the terminal.</p>
+      </div>
+      <div id="term-wrap">
+        <div id="term-head">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span class="ttitle">claude — terminal</span>
+        </div>
+        <div id="terminal"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
